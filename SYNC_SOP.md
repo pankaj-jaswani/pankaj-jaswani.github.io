@@ -1,6 +1,6 @@
 # Personal Brand Single-Source-of-Truth & Auto-Sync SOP
 
-> **Owner:** Pankaj Jaswani (`AI Operations & Analytics Lead`)  
+> **Owner:** Pankaj Jaswani (`Lead – Commercial Analytics & AI Operations`)  
 > **Source of Truth:** `profile.json` in `pankaj-jaswani/pankaj-jaswani.github.io`  
 > **Canonical Web Hub:** `https://pankaj-jaswani.github.io/`
 
