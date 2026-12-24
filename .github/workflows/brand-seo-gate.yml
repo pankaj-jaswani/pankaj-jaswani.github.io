@@ -20,10 +20,12 @@ jobs:
 
           errors = []
 
+          # 1. Required SEO & SOP files
           for f in ["index.html", "robots.txt", "sitemap.xml", "favicon.svg", "og-image.png", "profile.json", "SYNC_SOP.md"]:
               if not os.path.exists(f):
                   errors.append(f"Missing required file: {f}")
 
+          # 2. Validate profile.json
           if os.path.exists("profile.json"):
               try:
                   with open("profile.json", "r", encoding="utf-8") as fh:
@@ -33,6 +35,7 @@ jobs:
               except Exception as e:
                   errors.append(f"profile.json validation failed: {e}")
 
+          # 3. Validate index.html SEO, Anti-AI Tells, and PII Hygiene
           if os.path.exists("index.html"):
               with open("index.html", "r", encoding="utf-8") as fh:
                   html = fh.read()
@@ -52,12 +55,14 @@ jobs:
                   if snippet not in html:
                       errors.append(f"index.html missing required SEO tag/snippet: {snippet}")
 
+              # Forbidden legacy terms, AI tells, and PII leaks
               forbidden_patterns = [
                   (r'\bMIS\b', "Legacy 'MIS' term found in index.html"),
                   (r'Open to Work', "'Open to Work' found in index.html"),
                   (r'Available Immediately', "'Available Immediately' found in index.html"),
                   (r'—', "Em dash (—) AI-tell found in index.html"),
                   (r'7976455221|8233902590', "Personal phone number PII leak found in index.html"),
+                  (r'mailto:[^"]+"[^}]*"@type": "Person"', "mailto: inside JSON-LD"),
               ]
               for pat, msg in forbidden_patterns:
                   if re.search(pat, html, re.IGNORECASE):

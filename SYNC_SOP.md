@@ -42,7 +42,7 @@ Whenever your **title, company, dates, team size, flagship project, or key metri
 
 1. **Incognito Google X-Ray Checks:**
    - `"Pankaj Jaswani"`
-   - `"Pankaj Jaswani" Vivo OR iCCONX OR Analytics`
+   - `"Pankaj Jaswani" Vivo OR icconX OR Analytics`
    - `site:linkedin.com/in "Pankaj Jaswani"`
    - `site:pankaj-jaswani.github.io`
 2. **Data-Broker Scrub:** If any stale listing reappears on AeroLeads, ZoomInfo, RocketReach, SignalHire, Lusha, or Freelancer, submit opt-out + flush dead URL via `search.google.com/search-console/remove-outdated-content`.
