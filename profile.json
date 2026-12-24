@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0",
+  "lastUpdated": "2026-12-24",
+  "identity": {
+    "fullName": "Pankaj Jaswani",
+    "givenName": "Pankaj",
+    "familyName": "Jaswani",
+    "headline": "AI Operations & Analytics Lead | Building 0-to-1 BI Functions & AI-Native Workflows | Commercial & Revenue Analytics | 11+ Yrs in Data Governance, Verification & Lean Team Leadership",
+    "shortBio": "AI Operations & Analytics Lead @ iCCONX | 0-to-1 BI Functions, Commercial Excellence & Verified AI Workflows | 11+ Yrs Experience",
+    "experienceYears": "11+ Years",
+    "location": "Udaipur, Rajasthan, India",
+    "email": "pankaj.vasudha1@gmail.com",
+    "canonicalUrls": {
+      "portfolio": "https://pankaj-jaswani.github.io/",
+      "linkedin": "https://www.linkedin.com/in/pankaj-jaswani/",
+      "github": "https://github.com/pankaj-jaswani"
+    }
+  },
+  "positioning": {
+    "targetRoles": [
+      "AI Operations & Analytics Lead",
+      "Head of Analytics / Head of BI & Insights",
+      "Senior Manager / Director - Business Operations (BizOps)",
+      "Head of Revenue Operations (RevOps) & Analytics",
+      "Commercial Excellence / Decision Intelligence Lead"
+    ],
+    "forbiddenTerms": [
+      "MIS Manager",
+      "Zone MIS Incharge",
+      "MIS Analyst",
+      "MIS Executive",
+      "Reporting Manager",
+      "Open to Work",
+      "Available Immediately"
+    ],
+    "forbiddenPunctuation": [
+      "—"
+    ]
+  },
+  "experience": [
+    {
+      "organization": "iCCONX",
+      "publicTitle": "AI Operations & Analytics Lead",
+      "bgvNote": "Current offer letter reads Senior Business Analyst (GT, S&D); align formal HR designation before Tier-1 GCC/Big 4 BGV.",
+      "start": "Aug 2026",
+      "end": "Present",
+      "location": "Udaipur, India",
+      "teamSize": "4+ Analysts",
+      "highlights": [
+        "Built 0-to-1 analytics and BI function with a lean team of 4+ analysts.",
+        "Embedded Claude, ChatGPT, and Gemini workflows to accelerate KPI dashboards, diagnostics, and internal tools by 5x-10x.",
+        "Direct Founder & leadership partnership on commercial KPI hierarchies and revenue/operational action plans.",
+        "Established verification guardrails, Single Source of Truth checks, and AI security controls."
+      ]
+    },
+    {
+      "organization": "Vivo India Rajasthan",
+      "publicTitle": "Incharge - Commercial & Revenue Analytics (FOM)",
+      "bgvNote": "Legal payroll entity: Bubugao Communication Pvt. Ltd.; Payslip designation: Incharge (FOM).",
+      "start": "Apr 2021",
+      "end": "Mar 2026",
+      "location": "Jodhpur, India",
+      "scale": "INR 800 Cr+ Portfolio",
+      "highlights": [
+        "Zonal revenue growth and commercial analytics across Rajasthan.",
+        "Granular sales and market-share intelligence across price bands, customer segments, and SKU/model tiers.",
+        "Distributor and retailer scorecards across 10+ channel partners; prevented INR 8-12 Cr/mo revenue leakage.",
+        "Three-layer data verification framework achieving 98% accuracy across WBR/MBR/QBR cycles."
+      ]
+    },
+    {
+      "organization": "Vivo India Rajasthan",
+      "publicTitle": "Executive - Reporting & Analytics (Sales Planning & Operations)",
+      "start": "Aug 2019",
+      "end": "Mar 2021",
+      "location": "Jodhpur, India"
+    },
+    {
+      "organization": "Samsung Mobile",
+      "publicTitle": "Analyst - Sales Operations & Reporting",
+      "bgvNote": "Regional partner payroll: Ganpati Aasha Future.",
+      "start": "Oct 2016",
+      "end": "Aug 2019",
+      "location": "Jodhpur, India"
+    },
+    {
+      "organization": "HTC",
+      "publicTitle": "Executive - Data Operations & Analytics",
+      "bgvNote": "Regional distributor payroll: Vardhan.",
+      "start": "Nov 2014",
+      "end": "Sep 2016",
+      "location": "Jodhpur, India"
+    }
+  ],
+  "topSkills": [
+    "AI Operations",
+    "Analytics Leadership",
+    "Commercial & Revenue Analytics",
+    "Business Intelligence (BI)",
+    "Microsoft Power BI",
+    "Generative AI Workflows",
+    "Data Governance & Verification",
+    "KPI Frameworks",
+    "Executive Storytelling",
+    "Business Operations (BizOps)",
+    "Sales & Channel Analytics",
+    "Team Leadership"
+  ]
+}
