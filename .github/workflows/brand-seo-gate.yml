@@ -1,0 +1,73 @@
+name: Brand & SEO Quality Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-brand-and-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Automated Brand, SEO & PII Verification
+        run: |
+          python3 - << 'EOF'
+          import json, os, re, sys
+
+          errors = []
+
+          for f in ["index.html", "robots.txt", "sitemap.xml", "favicon.svg", "og-image.png", "profile.json", "SYNC_SOP.md"]:
+              if not os.path.exists(f):
+                  errors.append(f"Missing required file: {f}")
+
+          if os.path.exists("profile.json"):
+              try:
+                  with open("profile.json", "r", encoding="utf-8") as fh:
+                      data = json.load(fh)
+                  assert data["identity"]["canonicalUrls"]["linkedin"] == "https://www.linkedin.com/in/pankaj-jaswani/"
+                  assert data["identity"]["canonicalUrls"]["portfolio"] == "https://pankaj-jaswani.github.io/"
+              except Exception as e:
+                  errors.append(f"profile.json validation failed: {e}")
+
+          if os.path.exists("index.html"):
+              with open("index.html", "r", encoding="utf-8") as fh:
+                  html = fh.read()
+
+              required_snippets = [
+                  'rel="canonical" href="https://pankaj-jaswani.github.io/"',
+                  'name="robots"',
+                  'property="og:image"',
+                  'name="twitter:card"',
+                  'rel="icon"',
+                  '"@type": "ProfilePage"',
+                  '"@type": "Person"',
+                  'https://www.linkedin.com/in/pankaj-jaswani/',
+                  'https://github.com/pankaj-jaswani',
+              ]
+              for snippet in required_snippets:
+                  if snippet not in html:
+                      errors.append(f"index.html missing required SEO tag/snippet: {snippet}")
+
+              forbidden_patterns = [
+                  (r'\bMIS\b', "Legacy 'MIS' term found in index.html"),
+                  (r'Open to Work', "'Open to Work' found in index.html"),
+                  (r'Available Immediately', "'Available Immediately' found in index.html"),
+                  (r'—', "Em dash (—) AI-tell found in index.html"),
+                  (r'7976455221|8233902590', "Personal phone number PII leak found in index.html"),
+              ]
+              for pat, msg in forbidden_patterns:
+                  if re.search(pat, html, re.IGNORECASE):
+                      errors.append(msg)
+
+          if errors:
+              print("BRAND & SEO GATE FAILED:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          print("ALL BRAND, SEO, SCHEMA & PII CHECKS PASSED!")
+          EOF
