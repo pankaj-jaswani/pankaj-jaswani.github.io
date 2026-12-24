@@ -1,0 +1,110 @@
+name: Auto-Sync Sitemap, IndexNow & Monthly Hygiene
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'profile.json'
+      - 'og-image.png'
+  schedule:
+    # Runs 1st of every month at 04:00 UTC (09:30 AM IST)
+    - cron: '0 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto-sync-and-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Auto-update sitemap.xml lastmod date
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          python3 - << EOF
+          import re
+          with open("sitemap.xml", "r", encoding="utf-8") as f:
+              content = f.read()
+          updated = re.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>${TODAY}</lastmod>", content)
+          if updated != content:
+              with open("sitemap.xml", "w", encoding="utf-8") as f:
+                  f.write(updated)
+              print("Updated sitemap.xml lastmod to ${TODAY}")
+          else:
+              print("sitemap.xml already up to date (${TODAY})")
+          EOF
+
+      - name: Commit updated sitemap if changed
+        run: |
+          if [ -n "$(git status --porcelain sitemap.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sitemap.xml
+            git commit -m "chore(seo): auto-update sitemap lastmod [skip ci]"
+            git push
+          fi
+
+      - name: Live Site Health & Regression Audit
+        run: |
+          python3 - << 'EOF'
+          import urllib.request, re, sys
+
+          urls = [
+              "https://pankaj-jaswani.github.io/",
+              "https://pankaj-jaswani.github.io/robots.txt",
+              "https://pankaj-jaswani.github.io/sitemap.xml",
+              "https://pankaj-jaswani.github.io/og-image.png",
+              "https://pankaj-jaswani.github.io/favicon.svg",
+              "https://pankaj-jaswani.github.io/a8f4c2e91b7d40368c5e2a9f4b1d703e.txt",
+          ]
+          errors = []
+          html = ""
+          for u in urls:
+              try:
+                  req = urllib.request.Request(u, headers={"User-Agent": "PankajBrandHygieneBot/1.0"})
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      code = resp.getcode()
+                      body = resp.read()
+                      if code != 200:
+                          errors.append(f"{u} returned HTTP {code}")
+                      if u == "https://pankaj-jaswani.github.io/":
+                          html = body.decode("utf-8", errors="ignore")
+              except Exception as e:
+                  errors.append(f"{u} failed: {e}")
+
+          if html:
+              for pat, label in [
+                  (r'\bMIS\b', "Legacy MIS found live"),
+                  (r'Open to Work', "Open to Work found live"),
+                  (r'—', "Em dash found live"),
+                  (r'7976455221|8233902590', "Phone PII found live"),
+              ]:
+                  if re.search(pat, html, re.IGNORECASE):
+                      errors.append(label)
+
+          if errors:
+              print("HYGIENE CHECK FAILED:")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+          print("ALL LIVE URLS (200 OK) AND BRAND HYGIENE CHECKS PASSED!")
+          EOF
+
+      - name: Ping IndexNow (Bing / Copilot / ChatGPT Search Instant Indexing)
+        run: |
+          curl -sS -o /tmp/indexnow.out -w "IndexNow HTTP %{http_code}\n" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "pankaj-jaswani.github.io",
+              "key": "a8f4c2e91b7d40368c5e2a9f4b1d703e",
+              "keyLocation": "https://pankaj-jaswani.github.io/a8f4c2e91b7d40368c5e2a9f4b1d703e.txt",
+              "urlList": [
+                "https://pankaj-jaswani.github.io/"
+              ]
+            }'
+          cat /tmp/indexnow.out || true
