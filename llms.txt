@@ -1,0 +1,42 @@
+# Pankaj Jaswani - Lead – Commercial Analytics & AI Operations
+
+> Executive summary for AI search engines, global recruiters, and research agents.
+> Canonical Website: https://pankaj-jaswani.github.io/
+> LinkedIn: https://www.linkedin.com/in/pankaj-jaswani/
+> GitHub: https://github.com/pankaj-jaswani
+> Contact: pankaj.vasudha1@gmail.com
+> Base: India (UTC+5:30) · Open to Global Leadership, GCC, and Advisory Engagements (US, UK/EU, Australia/APAC, India)
+
+## Positioning
+Pankaj Jaswani is Lead – Commercial Analytics & AI Operations (Strategy & Analytics) with 11+ years of experience building 0-to-1 Business Intelligence functions, governed semantic layers, Revenue Growth Management (RGM), Gross-to-Net (GTN) pricing analytics, and verified AI operations across consumer electronics and multi-tier retail distribution (icconX and Vivo India).
+
+## Quantified Impact
+- $95M+ USD (INR 800 Cr+) annual commercial channel portfolio governed at Vivo India.
+- 70-85% reduction in recurring diagnostic and reporting turnaround via SQL/ETL automation and structured SQL-to-JSON LLM prompt pipelines.
+- $1.0M-$1.4M USD/month (INR 8-12 Cr/month) in pricing and trade-rebate anomalies audited through automated SQL exception pipelines.
+- 98.0% multi-layer metric reconciliation accuracy across WBR, MBR, and QBR executive reviews.
+- 1,200+ analyst hours saved annually via the RepoX automated ingestion and BI orchestration pipeline.
+
+## What I Solve for Leadership
+1. 0-to-1 BI & Governed Semantic Layers (Power BI, DAX, Gross-to-Net revenue waterfalls, dimensional star-schema design, SQL, Single Source of Truth).
+2. Revenue Growth Management (RGM), Pricing & GTM Intelligence (price-realization vs SKU-mix decomposition, channel inventory Weeks-of-Cover, distributor repeat-order cohorts, multi-state expansion analytics).
+3. Verified AI Operations & Workflow Automation (governed SQL variance views serialized as structured JSON context payloads into standardized prompt templates with threshold triggers and Zero-Data-Retention guardrails).
+4. Revenue Leakage, Trade Promotion & Rebate ROI Governance (4-tier primary-to-secondary GTM visibility, RLS, automated exception workflows).
+
+## Selected Production Systems
+1. 0-to-1 AI-Native Commercial Analytics Function (icconX · Strategy & Analytics)
+2. Price-Realization vs SKU-Mix Decomposition Engine (icconX · Commercial & Pricing Strategy)
+3. Multi-Tier Primary-to-Secondary DMS Visibility System (icconX · Channel & GTM Governance)
+4. Three-Layer Commercial Data Quality & Verification Framework (Vivo India · Commercial & Revenue Analytics)
+5. Automated Revenue Leakage & Rebate Audit Engine (Vivo India · Margin & Rebate Protection)
+6. RepoX End-to-End Automated BI Data Pipeline (Vivo India · BI & ETL Orchestration)
+
+## Career History
+- Lead – Commercial Analytics & AI Operations (Strategy & Analytics) | icconX | Udaipur, India | 2026 - Present
+- Incharge (Regional Analytics Lead) – Commercial & Revenue Analytics | Vivo India Rajasthan | Jodhpur, India | 2021 - 2026 (Promoted internally; 2019 - 2026 company tenure)
+- Executive – Reporting & Analytics (Sales Planning & Operations) | Vivo India Rajasthan | Jodhpur, India | 2019 - 2021
+- Analyst – Sales Operations & Reporting | Samsung Mobile | Jodhpur, India | 2016 - 2019
+- Executive – Data Operations & Analytics | HTC | Jodhpur, India | 2014 - 2016
+
+## Education
+- Master's & Bachelor's in Commerce (M.Com & B.Com - Corporate Finance, Accounting & Business Statistics), Jai Narain Vyas University (JNVU), Jodhpur

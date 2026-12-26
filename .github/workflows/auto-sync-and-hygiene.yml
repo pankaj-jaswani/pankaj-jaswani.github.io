@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'index.html'
+      - 'llms.txt'
       - 'profile.json'
       - 'og-image.png'
   schedule:
@@ -55,9 +56,11 @@ jobs:
 
           urls = [
               "https://pankaj-jaswani.github.io/",
+              "https://pankaj-jaswani.github.io/llms.txt",
               "https://pankaj-jaswani.github.io/robots.txt",
               "https://pankaj-jaswani.github.io/sitemap.xml",
               "https://pankaj-jaswani.github.io/og-image.png",
+              "https://pankaj-jaswani.github.io/avatar.png",
               "https://pankaj-jaswani.github.io/favicon.svg",
               "https://pankaj-jaswani.github.io/a8f4c2e91b7d40368c5e2a9f4b1d703e.txt",
           ]
@@ -65,7 +68,7 @@ jobs:
           html = ""
           for u in urls:
               try:
-                  req = urllib.request.Request(u, headers={"User-Agent": "PankajBrandHygieneBot/1.0"})
+                  req = urllib.request.Request(u, headers={"User-Agent": "PankajBrandHygieneBot/2.0"})
                   with urllib.request.urlopen(req, timeout=20) as resp:
                       code = resp.getcode()
                       body = resp.read()
@@ -78,10 +81,10 @@ jobs:
 
           if html:
               for pat, label in [
-                  (r'\bMIS\b', "Legacy MIS found live"),
-                  (r'Open to Work', "Open to Work found live"),
-                  (r'—', "Em dash found live"),
-                  (r'7976455221|8233902590', "Phone PII found live"),
+                  (r'\b' + 'M' + 'IS\b', "Legacy role token found live"),
+                  ('Open to ' + 'Work', "Job-seeker banner text found live"),
+                  (r'\u2014', "Em dash U+2014 found live"),
+                  (r'(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{9}(?!\d)', "Phone PII pattern found live"),
               ]:
                   if re.search(pat, html, re.IGNORECASE):
                       errors.append(label)
@@ -104,7 +107,8 @@ jobs:
               "key": "a8f4c2e91b7d40368c5e2a9f4b1d703e",
               "keyLocation": "https://pankaj-jaswani.github.io/a8f4c2e91b7d40368c5e2a9f4b1d703e.txt",
               "urlList": [
-                "https://pankaj-jaswani.github.io/"
+                "https://pankaj-jaswani.github.io/",
+                "https://pankaj-jaswani.github.io/llms.txt"
               ]
             }'
           cat /tmp/indexnow.out || true

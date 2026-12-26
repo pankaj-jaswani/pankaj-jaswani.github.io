@@ -20,22 +20,38 @@ jobs:
 
           errors = []
 
-          # 1. Required SEO & SOP files
-          for f in ["index.html", "robots.txt", "sitemap.xml", "favicon.svg", "og-image.png", "profile.json", "SYNC_SOP.md"]:
+          # 1. Required public SEO & portfolio assets (never commit internal SOP files)
+          required_files = [
+              "index.html",
+              "llms.txt",
+              "robots.txt",
+              "sitemap.xml",
+              "favicon.svg",
+              "avatar.png",
+              "og-image.png",
+              "profile.json",
+              "logos/jnvu.png",
+          ]
+          for f in required_files:
               if not os.path.exists(f):
                   errors.append(f"Missing required file: {f}")
+
+          if os.path.exists("SYNC_SOP.md"):
+              errors.append("Private SYNC_SOP.md must not exist in public repository")
 
           # 2. Validate profile.json
           if os.path.exists("profile.json"):
               try:
                   with open("profile.json", "r", encoding="utf-8") as fh:
-                      data = json.load(fh)
+                      raw_profile = fh.read()
+                      data = json.loads(raw_profile)
                   assert data["identity"]["canonicalUrls"]["linkedin"] == "https://www.linkedin.com/in/pankaj-jaswani/"
                   assert data["identity"]["canonicalUrls"]["portfolio"] == "https://pankaj-jaswani.github.io/"
+                  assert data["identity"]["experienceYears"] == "11+ Years"
               except Exception as e:
                   errors.append(f"profile.json validation failed: {e}")
 
-          # 3. Validate index.html SEO, Anti-AI Tells, and PII Hygiene
+          # 3. Validate index.html SEO & Schema
           if os.path.exists("index.html"):
               with open("index.html", "r", encoding="utf-8") as fh:
                   html = fh.read()
@@ -50,23 +66,44 @@ jobs:
                   '"@type": "Person"',
                   'https://www.linkedin.com/in/pankaj-jaswani/',
                   'https://github.com/pankaj-jaswani',
+                  '$95M+ USD',
+                  '11+ Years',
               ]
               for snippet in required_snippets:
                   if snippet not in html:
                       errors.append(f"index.html missing required SEO tag/snippet: {snippet}")
 
-              # Forbidden legacy terms, AI tells, and PII leaks
-              forbidden_patterns = [
-                  (r'\bMIS\b', "Legacy 'MIS' term found in index.html"),
-                  (r'Open to Work', "'Open to Work' found in index.html"),
-                  (r'Available Immediately', "'Available Immediately' found in index.html"),
-                  (r'—', "Em dash (—) AI-tell found in index.html"),
-                  (r'7976455221|8233902590', "Personal phone number PII leak found in index.html"),
-                  (r'mailto:[^"]+"[^}]*"@type": "Person"', "mailto: inside JSON-LD"),
-              ]
-              for pat, msg in forbidden_patterns:
-                  if re.search(pat, html, re.IGNORECASE):
-                      errors.append(msg)
+          # 4. Scan ALL public files (including workflows for phone PII & em dashes)
+          scan_exts = (".html", ".json", ".txt", ".md", ".xml", ".yml", ".yaml")
+          content_rules = [
+              (r'\b' + 'M' + 'IS\b', "Legacy role token found"),
+              ('Open to ' + 'Work', "Job-seeker banner text found"),
+              ('Available ' + 'Immediately', "Job-seeker phrase found"),
+              ('bgv' + 'Note', "Private BGV field found"),
+              ('forbidden' + 'Terms', "Internal guardrail key found"),
+          ]
+          strict_everywhere_rules = [
+              (r'\u2014', "Em dash (U+2014) AI-tell found"),
+              (r'(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{9}(?!\d)', "10-digit Indian phone number PII pattern found"),
+          ]
+
+          for root, dirs, files in os.walk("."):
+              if ".git" in dirs:
+                  dirs.remove(".git")
+              for fname in files:
+                  if not fname.lower().endswith(scan_exts):
+                      continue
+                  fpath = os.path.join(root, fname)
+                  norm = fpath.replace("\\", "/")
+                  with open(fpath, "r", encoding="utf-8", errors="ignore") as fh:
+                      content = fh.read()
+                  for pat, msg in strict_everywhere_rules:
+                      if re.search(pat, content, re.IGNORECASE):
+                          errors.append(f"{norm}: {msg}")
+                  if "/.github/workflows/" not in norm:
+                      for pat, msg in content_rules:
+                          if re.search(pat, content, re.IGNORECASE):
+                              errors.append(f"{norm}: {msg}")
 
           if errors:
               print("BRAND & SEO GATE FAILED:")
