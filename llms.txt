@@ -13,22 +13,22 @@ Pankaj Jaswani is Lead – Commercial Analytics & AI Operations (Strategy & Anal
 ## Quantified Impact
 - $95M+ USD (INR 800 Cr+) annual commercial channel portfolio governed at Vivo Mobile.
 - 70-85% reduction in recurring diagnostic and reporting turnaround via SQL/ETL automation and structured SQL-to-JSON LLM prompt pipelines.
-- $1.0M-$1.4M USD/month (INR 8-12 Cr/month) in pricing and trade-rebate anomalies audited through automated SQL exception pipelines.
-- 98.0% multi-layer metric reconciliation accuracy across WBR, MBR, and QBR executive reviews.
+- $1.0M-$1.4M USD/month (INR 8-12 Cr/month) in distributor trade-rebate and price-protection payouts audited prior to release via automated SQL exception pipelines (50-70 monthly anomalies caught).
+- 98%+ multi-layer data reconciliation accuracy sustained across 10+ distributor feeds and WBR/MBR/QBR executive reviews.
 - 1,200+ analyst hours saved annually via the RepoX automated ingestion and BI orchestration pipeline.
 
 ## What I Solve for Leadership
 1. 0-to-1 BI & Governed Semantic Layers (Power BI, DAX, Gross-to-Net revenue waterfalls, dimensional star-schema design, SQL, Single Source of Truth).
 2. Revenue Growth Management (RGM), Pricing & GTM Intelligence (price-realization vs SKU-mix decomposition, channel inventory Weeks-of-Cover, distributor repeat-order cohorts, multi-state expansion analytics).
 3. Verified AI Operations & Workflow Automation (governed SQL variance views serialized as structured JSON context payloads into standardized prompt templates with threshold triggers and Zero-Data-Retention guardrails).
-4. Revenue Leakage, Trade Promotion & Rebate ROI Governance (4-tier primary-to-secondary GTM visibility, RLS, automated exception workflows).
+4. Trade-Rebate Payout Audit & Channel Margin Governance (4-tier primary-to-secondary GTM visibility, RLS, pre-payout SQL exception workflows).
 
 ## Selected Production Systems
 1. 0-to-1 AI-Native Commercial Analytics Function (icconX · Strategy & Analytics)
 2. Price-Realization vs SKU-Mix Decomposition Engine (icconX · Commercial & Pricing Strategy)
 3. Multi-Tier Primary-to-Secondary DMS Visibility System (icconX · Channel & GTM Governance)
 4. Three-Layer Commercial Data Quality & Verification Framework (Vivo Mobile · Commercial & Revenue Analytics)
-5. Automated Revenue Leakage & Rebate Audit Engine (Vivo Mobile · Margin & Rebate Protection)
+5. Automated Trade-Rebate & Pricing Audit Engine (Vivo Mobile · Margin & Rebate Protection)
 6. RepoX End-to-End Automated BI Data Pipeline (Vivo Mobile · BI & ETL Orchestration)
 
 ## Career History

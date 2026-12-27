@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-27",
   "identity": {
     "fullName": "Pankaj Jaswani",
     "givenName": "Pankaj",
@@ -27,9 +27,9 @@
   },
   "impactMetrics": {
     "commercialPortfolioGoverned": "$95M+ USD (INR 800 Cr+)",
-    "monthlyLeakageAudited": "$1.0M-$1.4M USD/Mo (INR 8-12 Cr/Mo)",
+    "monthlyPayoutPoolAudited": "$1.0M-$1.4M USD/Mo (INR 8-12 Cr/Mo)",
     "turnaroundCompression": "70-85%",
-    "reconciliationAccuracy": "98.0%",
+    "reconciliationAccuracy": "98%+",
     "automationHoursSavedPerYear": "1,200+ Hours"
   },
   "experience": [
@@ -57,8 +57,8 @@
       "scale": "$95M+ USD (INR 800 Cr+) Commercial Portfolio",
       "highlights": [
         "Headed regional commercial and revenue analytics, price-band and SKU-mix intelligence, and partner growth scorecards.",
-        "Engineered automated SQL anomaly and trade-rebate audit rules protecting $1.0M-$1.4M USD/month (INR 8-12 Cr/month) in commercial exposure.",
-        "Designed a three-layer data verification framework sustaining 98.0% reconciliation accuracy across WBR, MBR, and QBR cycles.",
+        "Engineered automated SQL anomaly and trade-rebate audit rules verifying $1.0M-$1.4M USD/month (INR 8-12 Cr/month) in channel payouts prior to release (50-70 anomalies/mo caught).",
+        "Designed a three-layer data verification framework sustaining 98%+ reconciliation accuracy across 10+ partner feeds and WBR/MBR/QBR cycles.",
         "Built RepoX automated CRM-to-SQL-to-Power BI orchestration saving 1,200+ analyst hours annually."
       ]
     },
