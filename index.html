@@ -758,39 +758,441 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .dossier-loc {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 11.2px;
+      gap: 4.5px;
+      font-size: 11px;
       color: var(--muted);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
+    .dossier-qr-btn,
     .dossier-vcf-btn {
       flex: 1;
       height: 33px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 0 11px;
+      gap: 5.5px;
+      padding: 0 9px;
       border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .dossier-qr-btn {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    html[data-theme="dark"] .dossier-qr-btn {
+      color: var(--ink);
+    }
+
+    .dossier-qr-btn:hover {
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+    }
+
+    .dossier-vcf-btn {
       border: 1px solid var(--line-strong);
       background: var(--surface-2);
       color: var(--ink);
-      font-size: 11.8px;
       font-weight: 500;
-      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, transform 0.12s ease;
     }
 
     .dossier-vcf-btn:hover {
       border-color: var(--accent-border);
       background: var(--accent-soft);
       color: var(--ink);
+    }
+
+    /* EXECUTIVE QR DIGITAL BUSINESS CARD MODAL */
+    .qr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 215;
+      background: var(--backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .qr-modal-backdrop.open {
+      display: flex;
+    }
+
+    .qr-modal-shell {
+      width: 100%;
+      max-width: 464px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 15px 16px 16px;
+      box-shadow: var(--shadow-modal), var(--edge-highlight);
+      animation: modalFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .qr-shell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .qr-shell-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .qr-shell-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qr-finish-dock {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 7px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+    }
+
+    .qr-finish-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 8.5px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .qr-finish-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+    }
+
+    .qr-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+    }
+
+    .qr-swatch.light { background: #fafafa; }
+    .qr-swatch.dark  { background: #0c0f17; border-color: rgba(255, 255, 255, 0.35); }
+
+    /* Physical Pass Surface (Independent Light / Dark Finish) */
+    .biz-pass {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      padding: 18px 18px 14px;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .biz-pass[data-finish="light"] {
+      --p-bg: #fafafa;
+      --p-surface: #ffffff;
+      --p-ink: #0f172a;
+      --p-ink2: #334155;
+      --p-muted: #64748b;
+      --p-line: rgba(15, 23, 42, 0.09);
+      --p-chip-bg: rgba(13, 110, 102, 0.08);
+      --p-chip-bd: rgba(13, 110, 102, 0.22);
+      --p-chip-fg: #0d6e66;
+      --p-accent: #0d6e66;
+      --p-grid: rgba(15, 23, 42, 0.032);
+      background-color: var(--p-bg);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16), inset 0 1px 0 #ffffff;
+    }
+
+    .biz-pass[data-finish="dark"] {
+      --p-bg: #0b0e15;
+      --p-surface: #131824;
+      --p-ink: #f3f5f9;
+      --p-ink2: #cbd5e1;
+      --p-muted: #94a3b8;
+      --p-line: rgba(255, 255, 255, 0.09);
+      --p-chip-bg: rgba(54, 198, 179, 0.11);
+      --p-chip-bd: rgba(54, 198, 179, 0.28);
+      --p-chip-fg: #36c6b3;
+      --p-accent: #36c6b3;
+      --p-grid: rgba(255, 255, 255, 0.032);
+      background-color: var(--p-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .biz-pass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--p-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--p-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .biz-pass-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0d6e66 0%, #36c6b3 55%, #0f172a 100%);
+    }
+
+    .biz-pass-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .biz-id-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--p-line);
+      margin-bottom: 10px;
+    }
+
+    .biz-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--p-line);
+      flex-shrink: 0;
+    }
+
+    .biz-name-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .biz-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      color: var(--p-ink);
+      line-height: 1.18;
+    }
+
+    .biz-shield {
+      color: var(--p-accent);
+      flex-shrink: 0;
+    }
+
+    .biz-role {
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--p-ink2);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .biz-org {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--p-accent);
+      margin-top: 2px;
+    }
+
+    .biz-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .biz-chip {
+      padding: 3.5px 7.5px;
+      border-radius: 5px;
+      background: var(--p-chip-bg);
+      border: 1px solid var(--p-chip-bd);
+      color: var(--p-chip-fg);
+      font-size: 10.2px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .biz-qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--p-surface);
+      border: 1px solid var(--p-line);
+      border-radius: 12px;
+      padding: 10px 12px 11px;
+      margin-bottom: 11px;
+    }
+
+    .biz-mode-tabs {
+      display: inline-flex;
+      padding: 2.5px;
+      border-radius: 8px;
+      background: var(--p-bg);
+      border: 1px solid var(--p-line);
+      margin-bottom: 10px;
+    }
+
+    .biz-mode-tab {
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--p-muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .biz-mode-tab.active {
+      background: var(--p-accent);
+      color: #ffffff;
+    }
+
+    .biz-pass[data-finish="dark"] .biz-mode-tab.active {
+      color: #041513;
+    }
+
+    .biz-qr-frame {
+      width: 172px;
+      height: 172px;
+      padding: 8px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .biz-qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .biz-qr-url {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--p-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .biz-qr-hint {
+      font-size: 10px;
+      color: var(--p-muted);
+      margin-top: 1px;
+    }
+
+    .biz-pedigree {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--p-line);
+    }
+
+    .biz-ped-lbl {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--p-muted);
+    }
+
+    .biz-ped-logos {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .qr-actions-dock {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .qr-btn-primary {
+      width: 100%;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      box-shadow: var(--btn-primary-shadow);
+      font-size: 12.8px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .qr-btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-0.5px);
+    }
+
+    .qr-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .qr-btn-sec {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 11.8px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .qr-btn-sec:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
     }
 
     /* 4-KPI Impact Strip: Crisp Ink Numerals + Micro-Telemetry Headers (Zero Neon Cyan Spam) */
@@ -2641,20 +3043,29 @@
 
             <div class="dossier-footer">
               <span class="dossier-loc">
-                <svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10"></circle>
                   <line x1="2" y1="12" x2="22" y2="12"></line>
                   <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
                 </svg>
-                <span>India (UTC+5:30) · Global</span>
+                <span>India · Global</span>
               </span>
+              <button type="button" class="dossier-qr-btn" id="openQrCardHeroBtn" aria-label="Open Digital QR Business Card">
+                <svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h1"></path>
+                </svg>
+                <span>QR Card</span>
+              </button>
               <button type="button" class="dossier-vcf-btn" id="downloadVcfBtn">
                 <svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                <span>Save Contact (.vcf)</span>
+                <span>Save .vcf</span>
               </button>
             </div>
           </aside>
@@ -3643,6 +4054,13 @@
               <svg class="icon-svg" width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             </span>
           </button>
+          <button type="button" class="contact-link-row" id="openQrCardFooterBtn">
+            <span class="contact-link-label mono">Digital Card</span>
+            <span class="contact-link-val">
+              <span>Open QR Business Card (.png)</span>
+              <svg class="icon-svg" width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v3h-1M14 20h3M20 20h1"></path></svg>
+            </span>
+          </button>
           <button type="button" class="contact-link-row" id="downloadVcfFooterBtn">
             <span class="contact-link-label mono">Contact Card</span>
             <span class="contact-link-val">
@@ -3659,6 +4077,102 @@
       </div>
     </div>
   </footer>
+
+  <!-- EXECUTIVE QR DIGITAL BUSINESS CARD MODAL -->
+  <div class="qr-modal-backdrop" id="qrCardModal" role="dialog" aria-modal="true" aria-labelledby="qrCardHeading">
+    <div class="qr-modal-shell">
+      <div class="qr-shell-top">
+        <span class="qr-shell-kicker mono" id="qrCardHeading">Executive Business Card</span>
+        <div class="qr-shell-controls">
+          <div class="qr-finish-dock mono" role="group" aria-label="Select business card finish">
+            <button type="button" class="qr-finish-btn active" data-finish-pick="light">
+              <span class="qr-swatch light" aria-hidden="true"></span>
+              <span>Alabaster</span>
+            </button>
+            <button type="button" class="qr-finish-btn" data-finish-pick="dark">
+              <span class="qr-swatch dark" aria-hidden="true"></span>
+              <span>Obsidian</span>
+            </button>
+          </div>
+          <button type="button" class="modal-close mono" id="closeQrCardBtn">ESC</button>
+        </div>
+      </div>
+
+      <div class="biz-pass" id="bizPassCard" data-finish="light">
+        <div class="biz-pass-accent" aria-hidden="true"></div>
+        <div class="biz-pass-inner">
+          <div class="biz-id-row">
+            <img src="avatar.png" alt="Pankaj Jaswani portrait" class="biz-avatar" width="52" height="52" />
+            <div>
+              <div class="biz-name-line">
+                <span class="biz-name">Pankaj Jaswani</span>
+                <svg class="biz-shield" width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <div class="biz-role">Lead – Commercial Analytics &amp; AI Operations</div>
+              <div class="biz-org mono">icconX · Strategy &amp; Analytics · Udaipur</div>
+            </div>
+          </div>
+
+          <div class="biz-chips mono">
+            <span class="biz-chip">11+ Yrs</span>
+            <span class="biz-chip">$95M+ USD</span>
+            <span class="biz-chip">0-to-1 BI &amp; RGM</span>
+            <span class="biz-chip">SQL · Power BI</span>
+          </div>
+
+          <div class="biz-qr-stage">
+            <div class="biz-mode-tabs mono" role="tablist" aria-label="Select QR destination">
+              <button type="button" class="biz-mode-tab active" data-qr-target="portfolio" role="tab" aria-selected="true">Portfolio QR</button>
+              <button type="button" class="biz-mode-tab" data-qr-target="linkedin" role="tab" aria-selected="false">LinkedIn QR</button>
+            </div>
+            <div class="biz-qr-frame" id="bizQrSvgMount" aria-label="Scannable QR code"></div>
+            <div class="biz-qr-url mono" id="bizQrUrlLabel">pankaj-jaswani.github.io</div>
+            <div class="biz-qr-hint">Scan with any phone camera to open directly</div>
+          </div>
+
+          <div class="biz-pedigree">
+            <span class="biz-ped-lbl mono">Pedigree</span>
+            <div class="biz-ped-logos" id="bizPedigreeMount" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-actions-dock">
+        <button type="button" class="qr-btn-primary" id="downloadQrPngBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download Business Card (.png)</span>
+        </button>
+        <div class="qr-btn-row">
+          <button type="button" class="qr-btn-sec" id="qrSaveVcfBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+            <span>Save Contact (.vcf)</span>
+          </button>
+          <button type="button" class="qr-btn-sec" id="qrCopyShareBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span id="qrShareBtnText">Share / Copy Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- CASE STUDY ARCHITECTURE MODAL -->
   <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -3833,6 +4347,399 @@
       document.getElementById('copyEmailCtaBtn').addEventListener('click', copyEmail);
       document.getElementById('copyEmailFooterBtn').addEventListener('click', copyEmail);
 
+      // Executive Digital QR Business Card (ISO/IEC 18004 Level-H Verified Matrices + 3x Retina Canvas Exporter)
+      var QR_DATA = {
+        portfolio: {
+          url: 'https://pankaj-jaswani.github.io/',
+          display: 'pankaj-jaswani.github.io',
+          badge: 'PJ',
+          badgeBg: '#0f172a',
+          badgeStroke: '#0d6e66',
+          file: 'Pankaj_Jaswani_QR_Business_Card.png',
+          size: 33,
+          c0: 13,
+          c1: 20,
+          rows: [
+            '111111100001110010101010101111111','100000100111010011001010101000001','101110101000101010111101101011101',
+            '101110101110001111110101101011101','101110100100111111011100101011101','100000100011100000001101001000001',
+            '111111101010101010101010101111111','000000000100110010111011000000000','000110110110110101111001100001100',
+            '011010010011101101001111010110100','110111101110010101010011100100011','010101010101111110011000011110100',
+            '000001110001100011110110101100011','000111001010111000001101110000010','001111111110101110100000101100100',
+            '101101001001100101101001100011111','101101111011010111111000011110001','001001010011011101110110101111001',
+            '101001111011101110110011000011101','111010011010110101100001110001111','011101100111011101101000100101000',
+            '101111001011100110100111000110110','101100101101110101101101001110111','100101011110000101111001100100110',
+            '110111110100111111110000111111011','000000001110000101000110100011100','111111101001101000001001101011000',
+            '100000100010000100010110100011110','101110101111101010010111111111010','101110101001000101101010110100101',
+            '101110100100110011111101000010111','100000100010100001111100011001111','111111100111011111001011100010000'
+          ]
+        },
+        linkedin: {
+          url: 'https://www.linkedin.com/in/pankaj-jaswani/',
+          display: 'linkedin.com/in/pankaj-jaswani',
+          badge: 'in',
+          badgeBg: '#0A66C2',
+          badgeStroke: '#0A66C2',
+          file: 'Pankaj_Jaswani_LinkedIn_QR_Card.png',
+          size: 37,
+          c0: 14,
+          c1: 23,
+          rows: [
+            '1111111000110011011011100110001111111','1000001000100010111100100110001000001','1011101011110110101001010101001011101',
+            '1011101010101101010111111100101011101','1011101001110001000111100110001011101','1000001001010000010101011110001000001',
+            '1111111010101010101010101010101111111','0000000001111111010001011111100000000','0001101101010001110001010010100001100',
+            '1001010000110110110101000111010110000','0110111101111011110001111101111111101','0110110000010111001000001010111000100',
+            '0100101101001001001011000001001101011','1010100011100111011110000001110010100','1111001100100001010110110101010011101',
+            '0100000010011111000011100001000101110','0100101000110110101110000100001000101','1100100111110010000111010001010101010',
+            '0000011111100011010011100111010011001','1000000011101011110110000100111101010','0111001001000110000000010011111011000',
+            '0101110110010011011000011111100111000','0011011011010010111100001011011010101','1011000100110000010111110011100101101',
+            '1000101110000101100000001010101101011','1110010011111011010101000111110011100','1100101101010011101010011011001110111',
+            '1001010101011111110000110001010001100','1000111011001011110010001101111111100','0000000011100001110110100110100011100',
+            '1111111010100101010000110000101011101','1000001000100010101100111110100011010','1011101011110110010001111001111110011',
+            '1011101011101110111110101110001001000','1011101000101101111100110100100011011','1000001001100010011101100000010101111',
+            '1111111001011110100100101000100001001'
+          ]
+        }
+      };
+
+      var activeQrTarget = 'portfolio';
+      var activeCardFinish = 'light';
+      var qrCardModal = document.getElementById('qrCardModal');
+      var bizPassCard = document.getElementById('bizPassCard');
+      var bizQrSvgMount = document.getElementById('bizQrSvgMount');
+      var bizQrUrlLabel = document.getElementById('bizQrUrlLabel');
+      var bizPedMount = document.getElementById('bizPedigreeMount');
+
+      // Clone crisp mini pedigree SVGs from Hero Card into Business Card once
+      var heroLogos = document.querySelector('.dossier-logos');
+      if (heroLogos && bizPedMount) {
+        bizPedMount.innerHTML = heroLogos.innerHTML;
+      }
+
+      function isFinderModule(r, c, sz) {
+        return (r < 7 && c < 7) || (r < 7 && c >= sz - 7) || (r >= sz - 7 && c < 7);
+      }
+
+      function buildQrSvg(key) {
+        var q = QR_DATA[key];
+        var sz = q.size;
+        var pad = 1.5;
+        var vb = sz + pad * 2;
+        var out = ['<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 ' + vb + ' ' + vb + '" shape-rendering="geometricPrecision">'];
+        out.push('<rect width="' + vb + '" height="' + vb + '" fill="#ffffff" rx="1.6"/>');
+
+        // 3 Precision Rounded Finder Frames (7x7 outer, 5x5 cutout, 3x3 solid core)
+        var finders = [[0, 0], [sz - 7, 0], [0, sz - 7]];
+        finders.forEach(function (pos) {
+          var fx = pos[0] + pad, fy = pos[1] + pad;
+          out.push('<rect x="' + fx + '" y="' + fy + '" width="7" height="7" rx="1.75" fill="#0f172a"/>');
+          out.push('<rect x="' + (fx + 1) + '" y="' + (fy + 1) + '" width="5" height="5" rx="1.05" fill="#ffffff"/>');
+          out.push('<rect x="' + (fx + 2) + '" y="' + (fy + 2) + '" width="3" height="3" rx="0.72" fill="#0f172a"/>');
+        });
+
+        // Rounded Data Modules (excluding finder zones and jsQR-verified center emblem cutout)
+        for (var r = 0; r < sz; r++) {
+          var row = q.rows[r];
+          for (var c = 0; c < sz; c++) {
+            if (isFinderModule(r, c, sz)) continue;
+            if (r >= q.c0 && r < q.c1 && c >= q.c0 && c < q.c1) continue;
+            if (row.charAt(c) === '1') {
+              out.push('<rect x="' + (c + pad + 0.06).toFixed(2) + '" y="' + (r + pad + 0.06).toFixed(2) + '" width="0.88" height="0.88" rx="0.27" fill="#0f172a"/>');
+            }
+          }
+        }
+
+        // Center Monogram Badge (PJ / in)
+        var bStart = q.c0 + pad + 0.35;
+        var bSpan = (q.c1 - q.c0) - 0.7;
+        var cx = (sz / 2 + pad).toFixed(2);
+        var cy = (sz / 2 + pad + (q.badge === 'in' ? 1.25 : 1.05)).toFixed(2);
+        var fs = q.badge === 'in' ? 3.9 : 3.2;
+        out.push('<rect x="' + (bStart - 0.45).toFixed(2) + '" y="' + (bStart - 0.45).toFixed(2) + '" width="' + (bSpan + 0.9).toFixed(2) + '" height="' + (bSpan + 0.9).toFixed(2) + '" rx="1.9" fill="#ffffff"/>');
+        out.push('<rect x="' + bStart.toFixed(2) + '" y="' + bStart.toFixed(2) + '" width="' + bSpan.toFixed(2) + '" height="' + bSpan.toFixed(2) + '" rx="1.55" fill="' + q.badgeBg + '"/>');
+        out.push('<text x="' + cx + '" y="' + cy + '" text-anchor="middle" fill="#ffffff" font-family="Geist, -apple-system, sans-serif" font-weight="700" font-size="' + fs + '">' + q.badge + '</text>');
+        out.push('</svg>');
+        return out.join('');
+      }
+
+      function renderQrCardState() {
+        var q = QR_DATA[activeQrTarget];
+        bizPassCard.setAttribute('data-finish', activeCardFinish);
+        bizQrSvgMount.innerHTML = buildQrSvg(activeQrTarget);
+        bizQrUrlLabel.textContent = q.display;
+        document.querySelectorAll('.biz-mode-tab').forEach(function (t) {
+          var on = t.getAttribute('data-qr-target') === activeQrTarget;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.qr-finish-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-finish-pick') === activeCardFinish);
+        });
+      }
+
+      function openQrCard() {
+        activeCardFinish = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        renderQrCardState();
+        qrCardModal.classList.add('open');
+      }
+
+      function closeQrCard() {
+        qrCardModal.classList.remove('open');
+        if (location.hash === '#card' || location.hash === '#business-card') {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      }
+
+      document.querySelectorAll('.biz-mode-tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          activeQrTarget = t.getAttribute('data-qr-target');
+          renderQrCardState();
+        });
+      });
+
+      document.querySelectorAll('.qr-finish-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeCardFinish = b.getAttribute('data-finish-pick');
+          renderQrCardState();
+        });
+      });
+
+      document.getElementById('openQrCardHeroBtn').addEventListener('click', openQrCard);
+      document.getElementById('openQrCardFooterBtn').addEventListener('click', openQrCard);
+      document.getElementById('closeQrCardBtn').addEventListener('click', closeQrCard);
+      qrCardModal.addEventListener('click', function (e) {
+        if (e.target === qrCardModal) closeQrCard();
+      });
+      document.getElementById('qrSaveVcfBtn').addEventListener('click', downloadVcf);
+
+      document.getElementById('qrCopyShareBtn').addEventListener('click', function () {
+        var shareUrl = 'https://pankaj-jaswani.github.io/#card';
+        var lbl = document.getElementById('qrShareBtnText');
+        if (navigator.share) {
+          navigator.share({
+            title: 'Pankaj Jaswani | Digital Business Card',
+            text: 'Pankaj Jaswani - Lead, Commercial Analytics & AI Operations',
+            url: shareUrl
+          }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            lbl.textContent = 'Copied Card Link';
+            showToast('Copied: ' + shareUrl);
+            setTimeout(function () { lbl.textContent = 'Share / Copy Link'; }, 2000);
+          });
+        }
+      });
+
+      // 3x Retina High-Resolution Business Card PNG Exporter (1080 x 1380 Canvas, Zero External Dependencies)
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function loadImg(src) {
+        return new Promise(function (resolve) {
+          var img = new Image();
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { resolve(null); };
+          img.src = src;
+        });
+      }
+
+      document.getElementById('downloadQrPngBtn').addEventListener('click', function () {
+        var isDark = activeCardFinish === 'dark';
+        var q = QR_DATA[activeQrTarget];
+        var W = 1080, H = 1360;
+        var canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext('2d');
+
+        var svgBrands = Array.prototype.map.call(document.querySelectorAll('.dossier-logos .mini-brand svg'), function (svgEl) {
+          var clone = svgEl.cloneNode(true);
+          var vbParts = (clone.getAttribute('viewBox') || '0 0 100 30').trim().split(/[\s,]+/);
+          var vbW = parseFloat(vbParts[2]) || 100;
+          var vbH = parseFloat(vbParts[3]) || 30;
+          var scale = 280 / vbW;
+          clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+          clone.setAttribute('width', Math.round(vbW * scale));
+          clone.setAttribute('height', Math.round(vbH * scale));
+          return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(clone.outerHTML);
+        });
+        var qrSvgUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildQrSvg(activeQrTarget));
+
+        Promise.all([loadImg('avatar.png'), loadImg(qrSvgUri)].concat(svgBrands.map(loadImg))).then(function (imgs) {
+          var avatarImg = imgs[0];
+          var qrImg = imgs[1];
+          var brandImgs = imgs.slice(2);
+
+          // Card Canvas Base
+          var bg = isDark ? '#0b0e15' : '#fafafa';
+          var surf = isDark ? '#131824' : '#ffffff';
+          var ink = isDark ? '#f3f5f9' : '#0f172a';
+          var ink2 = isDark ? '#cbd5e1' : '#334155';
+          var muted = isDark ? '#94a3b8' : '#64748b';
+          var accent = isDark ? '#36c6b3' : '#0d6e66';
+          var line = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.10)';
+
+          roundRectPath(ctx, 0, 0, W, H, 44);
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.save();
+          ctx.clip();
+
+          // Subtle Architectural Blueprint Grid
+          ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.032)' : 'rgba(15,23,42,0.032)';
+          ctx.lineWidth = 1.5;
+          for (var gx = 0; gx < W; gx += 72) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+          for (var gy = 0; gy < H; gy += 72) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+          // Top Accent Bar
+          var grad = ctx.createLinearGradient(0, 0, W, 0);
+          grad.addColorStop(0, '#0d6e66');
+          grad.addColorStop(0.55, '#36c6b3');
+          grad.addColorStop(1, '#0f172a');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, 12);
+
+          // Identity Block
+          var padX = 72;
+          if (avatarImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(padX + 74, 146, 74, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+            ctx.drawImage(avatarImg, padX, 72, 148, 148);
+            ctx.restore();
+            ctx.beginPath();
+            ctx.arc(padX + 74, 146, 74, 0, Math.PI * 2);
+            ctx.strokeStyle = line;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = ink;
+          ctx.font = '700 48px Geist, -apple-system, Segoe UI, sans-serif';
+          ctx.fillText('Pankaj Jaswani', padX + 182, 124);
+
+          ctx.fillStyle = ink2;
+          ctx.font = '600 31px Geist, -apple-system, Segoe UI, sans-serif';
+          ctx.fillText('Lead – Commercial Analytics & AI Operations', padX + 182, 168);
+
+          ctx.fillStyle = accent;
+          ctx.font = '600 26px "Geist Mono", Consolas, monospace';
+          ctx.fillText('icconX · Strategy & Analytics · Udaipur', padX + 182, 208);
+
+          // Divider
+          ctx.strokeStyle = line;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(padX, 258); ctx.lineTo(W - padX, 258); ctx.stroke();
+
+          // 4 Executive Mandate Pills
+          var chips = ['11+ Yrs', '$95M+ USD', '0-to-1 BI & RGM', 'SQL · Power BI'];
+          ctx.font = '600 24px "Geist Mono", Consolas, monospace';
+          var cx = padX, cy = 290;
+          chips.forEach(function (ch) {
+            var tw = ctx.measureText(ch).width + 36;
+            roundRectPath(ctx, cx, cy, tw, 52, 13);
+            ctx.fillStyle = isDark ? 'rgba(54,198,179,0.12)' : 'rgba(13,110,102,0.08)';
+            ctx.fill();
+            ctx.strokeStyle = isDark ? 'rgba(54,198,179,0.30)' : 'rgba(13,110,102,0.24)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = accent;
+            ctx.fillText(ch, cx + 18, cy + 34);
+            cx += tw + 14;
+          });
+
+          // Center QR Stage Vault
+          roundRectPath(ctx, padX, 376, W - padX * 2, 790, 32);
+          ctx.fillStyle = surf;
+          ctx.fill();
+          ctx.strokeStyle = line;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          // White QR Cushion & Vector QR Image
+          var qrBox = 560, qrX = (W - qrBox) / 2, qrY = 430;
+          roundRectPath(ctx, qrX, qrY, qrBox, qrBox, 32);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(15,23,42,0.10)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          if (qrImg) {
+            ctx.drawImage(qrImg, qrX + 22, qrY + 22, qrBox - 44, qrBox - 44);
+          }
+
+          // URL & Caption Below QR
+          ctx.textAlign = 'center';
+          ctx.fillStyle = ink;
+          ctx.font = '600 32px "Geist Mono", Consolas, monospace';
+          ctx.fillText(q.display, W / 2, 1054);
+          ctx.fillStyle = muted;
+          ctx.font = '500 25px Geist, -apple-system, Segoe UI, sans-serif';
+          ctx.fillText('Scan with any phone camera · pankaj.vasudha1@gmail.com', W / 2, 1102);
+          ctx.textAlign = 'left';
+
+          // Pedigree Footer Bar
+          ctx.strokeStyle = line;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(padX, 1212); ctx.lineTo(W - padX, 1212); ctx.stroke();
+
+          ctx.fillStyle = muted;
+          ctx.font = '600 24px "Geist Mono", Consolas, monospace';
+          ctx.fillText('PEDIGREE', padX, 1280);
+
+          var bw = 138, bh = 56, bgap = 16;
+          var bStartX = W - padX - (bw * 4 + bgap * 3);
+          brandImgs.forEach(function (bImg, idx) {
+            var bx = bStartX + idx * (bw + bgap), by = 1244;
+            roundRectPath(ctx, bx, by, bw, bh, 12);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(15,23,42,0.12)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            if (bImg) {
+              var ratio = Math.min((bw - 32) / (bImg.width || 100), (bh - 22) / (bImg.height || 30));
+              var dw = (bImg.width || 100) * ratio, dh = (bImg.height || 30) * ratio;
+              ctx.drawImage(bImg, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+            }
+          });
+
+          ctx.restore();
+          roundRectPath(ctx, 1.5, 1.5, W - 3, H - 3, 44);
+          ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.14)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          canvas.toBlob(function (blob) {
+            if (!blob) return;
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = q.file;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 600);
+            showToast('Downloaded ' + q.file);
+          }, 'image/png');
+        });
+      });
+
+      if (location.hash === '#card' || location.hash === '#business-card') {
+        openQrCard();
+      }
+      window.addEventListener('hashchange', function () {
+        if (location.hash === '#card' || location.hash === '#business-card') openQrCard();
+      });
+
       // Executive vCard (.vcf) Download (Zero Personal Phone PII)
       function downloadVcf() {
         var vcf = [
@@ -4003,6 +4910,7 @@
       var cmdList = document.getElementById('cmdList');
 
       var COMMANDS = [
+        { label: 'Open Executive QR Business Card (Scan / Download PNG)', tag: 'Digital Card', run: openQrCard },
         { label: 'Jump to What I Solve (4 Executive Pillars)', tag: 'Section 01', run: function () { location.hash = '#solve'; } },
         { label: 'Jump to Selected Production Systems (6 Case Studies)', tag: 'Section 02', run: function () { location.hash = '#systems'; } },
         { label: 'Jump to Career History (icconX, Vivo Mobile, Samsung Mobile, HTC Mobile)', tag: 'Section 03', run: function () { location.hash = '#experience'; } },
@@ -4074,6 +4982,7 @@
         } else if (e.key === 'Escape') {
           closeCmd();
           closeCaseModal();
+          closeQrCard();
         }
       });
     })();
