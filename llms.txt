@@ -24,12 +24,19 @@ Pankaj Jaswani is Lead – Commercial Analytics & AI Operations (Strategy & Anal
 4. Trade-Rebate Payout Audit & Channel Margin Governance (4-tier primary-to-secondary GTM visibility, RLS, pre-payout SQL exception workflows).
 
 ## Selected Production Systems
-1. 0-to-1 AI-Native Commercial Analytics Function (icconX · Strategy & Analytics)
-2. Price-Realization vs SKU-Mix Decomposition Engine (icconX · Commercial & Pricing Strategy)
-3. Multi-Tier Primary-to-Secondary DMS Visibility System (icconX · Channel & GTM Governance)
-4. Three-Layer Commercial Data Quality & Verification Framework (Vivo Mobile · Commercial & Revenue Analytics)
-5. Automated Trade-Rebate & Pricing Audit Engine (Vivo Mobile · Margin & Rebate Protection)
-6. RepoX End-to-End Automated BI Data Pipeline (Vivo Mobile · BI & ETL Orchestration)
+1. 0-to-1 AI-Native Commercial Analytics Function (icconX · Strategy & Analytics) - https://github.com/pankaj-jaswani/ai-ops-commercial-anomaly-engine
+2. Price-Realization vs SKU-Mix Decomposition Engine (icconX · Commercial & Pricing Strategy) - https://github.com/pankaj-jaswani/enterprise-powerbi-gtn-commercial-suite
+3. Multi-Tier Primary-to-Secondary DMS Visibility System (icconX · Channel & GTM Governance) - https://github.com/pankaj-jaswani/b2b-sfa-dms-enterprise-platform
+4. Three-Layer Commercial Data Quality & Verification Framework (Vivo Mobile · Commercial & Revenue Analytics) - https://github.com/pankaj-jaswani/enterprise-powerbi-gtn-commercial-suite
+5. Automated Trade-Rebate & Pricing Audit Engine (Vivo Mobile · Margin & Rebate Protection) - https://github.com/pankaj-jaswani/sql-b2b-rebate-leakage-audit
+6. RepoX End-to-End Automated BI Data Pipeline (Vivo Mobile · BI & ETL Orchestration) - https://github.com/pankaj-jaswani/automated-powerquery-commercial-etl
+
+## Open-Source Reference Architectures (GitHub)
+- enterprise-powerbi-gtn-commercial-suite: VertiPaq 2-Fact x 7-Dim Star Schema SQL DDL, explicit DAX GTN measures, native ImageUrl DAX SVG visuals, and IBCS + Modern Bento Power BI report themes.
+- ai-ops-commercial-anomaly-engine: Deterministic SQL variance detection, Python checksum verification, and bounded zero-hallucination LLM executive digests for Microsoft Teams.
+- sql-b2b-rebate-leakage-audit: Pre-payout PostgreSQL / T-SQL exception gates catching duplicate distributor credit-note claims and retroactive slab jumps.
+- b2b-sfa-dms-enterprise-platform: Multi-tier B2B channel ledger schema, TOTP-guarded rebate settlement workflows, offline-first mobile SFA sync, and ERP XML reconciliation.
+- automated-powerquery-commercial-etl: Parameterized Excel 365 Power Query (M) multi-distributor feed normalizers and automated cloud reconciliation trackers.
 
 ## Career History
 - Lead – Commercial Analytics & AI Operations | icconX | Udaipur, India | 2026 - Present

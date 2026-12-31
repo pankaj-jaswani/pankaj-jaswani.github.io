@@ -1737,6 +1737,78 @@
       transform: scale(0.985);
     }
 
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .repo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.8px;
+      font-weight: 500;
+      color: var(--muted);
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      text-decoration: none;
+      width: fit-content;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .repo-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-elev);
+      color: var(--ink);
+    }
+
+    .case-preview-trigger {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--diag-bg);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .case-preview-trigger:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    .case-preview-trigger img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .case-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 10.5px;
+      color: var(--subtle);
+      background: var(--bg-elev);
+      border-top: 1px solid var(--line);
+    }
+
+    .case-preview-cta {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     .case-body p {
       font-size: 14.4px;
       color: var(--muted);
@@ -2533,8 +2605,8 @@
 
     .modal-panel {
       width: 100%;
-      max-width: 790px;
-      max-height: 88dvh;
+      max-width: 860px;
+      max-height: 90dvh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--line-strong);
@@ -2589,8 +2661,65 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       overflow-x: auto;
+    }
+
+    .modal-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-preview-box {
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      background: var(--diag-bg);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .modal-preview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .modal-view-tab {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .modal-view-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .modal-preview-img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .modal-grid {
@@ -3303,7 +3432,7 @@
               <h3>0-to-1 AI-Native Analytics Function</h3>
               <div class="case-org">icconX · Strategy &amp; Analytics</div>
               <span class="case-metric mono">70%+ Faster Turnaround</span>
-              <div>
+              <div class="case-actions">
                 <button type="button" class="inspect-btn" data-case="01">
                   <span>Inspect Architecture</span>
                   <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3311,7 +3440,18 @@
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </button>
+                <a class="repo-btn mono" href="https://github.com/pankaj-jaswani/ai-ops-commercial-anomaly-engine" target="_blank" rel="noopener noreferrer">
+                  <span>SQL + Python Repo</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
+              <button type="button" class="case-preview-trigger inspect-btn-thumb" data-case="01" aria-label="Preview System 01 production interface">
+                <img src="previews/executive_gtn_channel_cockpit.jpg" alt="Executive GTN Bridge and Multi-Tier Channel Scorecard" loading="lazy" width="800" height="600" />
+                <span class="case-preview-bar mono">
+                  <span>IBCS GTN Cockpit + Teams AI Brief</span>
+                  <span class="case-preview-cta">2 Views &#8599;</span>
+                </span>
+              </button>
             </div>
             <div class="case-body">
               <p>
@@ -3348,7 +3488,7 @@
               <h3>Price-Realization vs SKU-Mix Decomposition Engine</h3>
               <div class="case-org">icconX · Commercial &amp; Pricing Strategy</div>
               <span class="case-metric mono">3-Driver Variance · Q-o-Q Cohorts</span>
-              <div>
+              <div class="case-actions">
                 <button type="button" class="inspect-btn" data-case="02">
                   <span>Inspect Architecture</span>
                   <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3356,7 +3496,18 @@
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </button>
+                <a class="repo-btn mono" href="https://github.com/pankaj-jaswani/enterprise-powerbi-gtn-commercial-suite" target="_blank" rel="noopener noreferrer">
+                  <span>DAX + Themes Repo</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
+              <button type="button" class="case-preview-trigger inspect-btn-thumb" data-case="02" aria-label="Preview System 02 production interface">
+                <img src="previews/quadrant_margin_diagnostics.jpg" alt="Quadrant Portfolio and Gross Margin Diagnostics" loading="lazy" width="800" height="600" />
+                <span class="case-preview-bar mono">
+                  <span>Quadrant Margin &amp; Category Spline</span>
+                  <span class="case-preview-cta">2 Views &#8599;</span>
+                </span>
+              </button>
             </div>
             <div class="case-body">
               <p>
@@ -3393,7 +3544,7 @@
               <h3>Multi-Tier Primary-to-Secondary DMS Visibility</h3>
               <div class="case-org">icconX · Channel &amp; GTM Governance</div>
               <span class="case-metric mono">4-Tier DMS · Multi-State Scope</span>
-              <div>
+              <div class="case-actions">
                 <button type="button" class="inspect-btn" data-case="03">
                   <span>Inspect Architecture</span>
                   <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3401,7 +3552,18 @@
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </button>
+                <a class="repo-btn mono" href="https://github.com/pankaj-jaswani/b2b-sfa-dms-enterprise-platform" target="_blank" rel="noopener noreferrer">
+                  <span>DMS + SFA Repo</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
+              <button type="button" class="case-preview-trigger inspect-btn-thumb" data-case="03" aria-label="Preview System 03 production interface">
+                <img src="previews/commercial_sellthrough_bento_pulse.jpg" alt="Commercial Sell-Through and Multi-Tier Bento Pulse" loading="lazy" width="800" height="600" />
+                <span class="case-preview-bar mono">
+                  <span>Sell-Through Bento + Mobile SFA</span>
+                  <span class="case-preview-cta">2 Views &#8599;</span>
+                </span>
+              </button>
             </div>
             <div class="case-body">
               <p>
@@ -3438,7 +3600,7 @@
               <h3>Three-Layer Data Quality &amp; Governance Framework</h3>
               <div class="case-org">Vivo Mobile · Commercial &amp; Revenue Analytics</div>
               <span class="case-metric mono">98%+ Accuracy · $95M+ USD</span>
-              <div>
+              <div class="case-actions">
                 <button type="button" class="inspect-btn" data-case="04">
                   <span>Inspect Architecture</span>
                   <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3446,7 +3608,18 @@
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </button>
+                <a class="repo-btn mono" href="https://github.com/pankaj-jaswani/enterprise-powerbi-gtn-commercial-suite" target="_blank" rel="noopener noreferrer">
+                  <span>Star Schema Repo</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
+              <button type="button" class="case-preview-trigger inspect-btn-thumb" data-case="04" aria-label="Preview System 04 production interface">
+                <img src="previews/analytical_gtn_pnl_matrix.jpg" alt="Analytical GTN Statement and 22-Partner Reconciled Spine Matrix" loading="lazy" width="800" height="600" />
+                <span class="case-preview-bar mono">
+                  <span>GTN P&amp;L Spine + 2FA Governance</span>
+                  <span class="case-preview-cta">2 Views &#8599;</span>
+                </span>
+              </button>
             </div>
             <div class="case-body">
               <p>
@@ -3482,7 +3655,7 @@
               <h3>Automated Trade-Rebate &amp; Pricing Audit Engine</h3>
               <div class="case-org">Vivo Mobile · Margin &amp; Rebate Protection</div>
               <span class="case-metric mono">$1.0M–$1.4M USD/Mo Audited</span>
-              <div>
+              <div class="case-actions">
                 <button type="button" class="inspect-btn" data-case="05">
                   <span>Inspect Architecture</span>
                   <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3490,7 +3663,18 @@
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </button>
+                <a class="repo-btn mono" href="https://github.com/pankaj-jaswani/sql-b2b-rebate-leakage-audit" target="_blank" rel="noopener noreferrer">
+                  <span>SQL Audit Repo</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
+              <button type="button" class="case-preview-trigger inspect-btn-thumb" data-case="05" aria-label="Preview System 05 production interface">
+                <img src="previews/rebate_prerelease_exception_workbench.jpg" alt="Pre-Release Trade-Rebate Payout Audit and SQL Exception Workbench" loading="lazy" width="800" height="600" />
+                <span class="case-preview-bar mono">
+                  <span>Pre-Release SQL Audit Workbench</span>
+                  <span class="case-preview-cta">Expand 2x &#8599;</span>
+                </span>
+              </button>
             </div>
             <div class="case-body">
               <p>
@@ -3526,7 +3710,7 @@
               <h3>RepoX End-to-End Automated Data Pipeline</h3>
               <div class="case-org">Vivo Mobile · BI &amp; ETL Orchestration</div>
               <span class="case-metric mono">1,200+ Hours Saved / Year</span>
-              <div>
+              <div class="case-actions">
                 <button type="button" class="inspect-btn" data-case="06">
                   <span>Inspect Architecture</span>
                   <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3534,7 +3718,18 @@
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </button>
+                <a class="repo-btn mono" href="https://github.com/pankaj-jaswani/automated-powerquery-commercial-etl" target="_blank" rel="noopener noreferrer">
+                  <span>ETL + M Repo</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
+              <button type="button" class="case-preview-trigger inspect-btn-thumb" data-case="06" aria-label="Preview System 06 production interface">
+                <img src="previews/excel365_powerquery_executive_scorecard.jpg" alt="Excel 365 Power Query Automated Executive Scorecard" loading="lazy" width="800" height="600" />
+                <span class="case-preview-bar mono">
+                  <span>Power Query &amp; Cloud ETL Scorecards</span>
+                  <span class="case-preview-cta">2 Views &#8599;</span>
+                </span>
+              </button>
             </div>
             <div class="case-body">
               <p>
@@ -4182,10 +4377,24 @@
           <span class="modal-eyebrow mono" id="modalEyebrow">System Architecture</span>
           <h3 class="modal-title" id="modalTitle">Case Study</h3>
         </div>
-        <button type="button" class="modal-close mono" id="closeModalBtn">ESC · Close</button>
+        <div class="modal-top-actions">
+          <a class="repo-btn mono" id="modalRepoBtn" href="https://github.com/pankaj-jaswani" target="_blank" rel="noopener noreferrer" style="height:30px;font-size:11px;">
+            <span id="modalRepoLabel">GitHub Repo</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <button type="button" class="modal-close mono" id="closeModalBtn">ESC · Close</button>
+        </div>
       </div>
 
       <div class="modal-svg-box" id="modalSvgBox" aria-label="Architecture diagram"></div>
+
+      <div class="modal-preview-box" id="modalPreviewBox">
+        <div class="modal-preview-bar">
+          <div class="modal-view-tabs mono" id="modalViewTabs" role="tablist" aria-label="System interface views"></div>
+          <span class="mono" id="modalPreviewCap" style="font-size:10.5px;color:var(--subtle);">Verified Production Interface</span>
+        </div>
+        <img class="modal-preview-img" id="modalPreviewImg" src="" alt="System production interface preview" width="1600" height="1200" />
+      </div>
 
       <div class="modal-grid">
         <div class="modal-block">
@@ -4803,6 +5012,12 @@
         '01': {
           eyebrow: 'System 01 · icconX · Strategy & Analytics',
           title: '0-to-1 AI-Native Commercial Analytics Function',
+          repoUrl: 'https://github.com/pankaj-jaswani/ai-ops-commercial-anomaly-engine',
+          repoLabel: 'ai-ops-commercial-anomaly-engine',
+          views: [
+            { label: '01 · IBCS GTN Cockpit', src: 'previews/executive_gtn_channel_cockpit.jpg', cap: 'VertiPaq 2-Fact x 7-Dim · 7-Step GTN Waterfall & 3-Tier Drill-Down' },
+            { label: '02 · Teams AI Ops Brief', src: 'previews/teams_executive_wbr_anomaly_brief.jpg', cap: 'Deterministic SQL Variance JSON -> Zero-Hallucination Executive Digest' }
+          ],
           nodes: ['DMS & ERP Raw', 'Schema & Grain Gate', 'SQL Variance JSON', 'Prompt Pipeline', 'CXO Scorecards'],
           problem: 'Rapidly scaling multi-state consumer electronics operations needed unified Gross-to-Net KPI visibility across categories and trade partners without linear manual reporting overhead.',
           built: 'Established the complete BI semantic model, automated SQL variance views serialized as structured JSON context packs, and standardized LLM prompt pipelines across analytics pods.',
@@ -4812,6 +5027,12 @@
         '02': {
           eyebrow: 'System 02 · icconX · Commercial & Pricing Strategy',
           title: 'Price-Realization vs SKU-Mix Decomposition Engine',
+          repoUrl: 'https://github.com/pankaj-jaswani/enterprise-powerbi-gtn-commercial-suite',
+          repoLabel: 'enterprise-powerbi-gtn-commercial-suite',
+          views: [
+            { label: '01 · Quadrant Margin Diagnostics', src: 'previews/quadrant_margin_diagnostics.jpg', cap: 'Net Revenue vs Realized GM% Across 52 Multi-Tier Channel Entities' },
+            { label: '02 · Category Spline & Matrix', src: 'previews/regional_category_growth_suite.jpg', cap: 'Category Sell-Through, YoY Spline & Quarterly Intensity Heatmap' }
+          ],
           nodes: ['Billing & SKU Master', 'GTN Price Cohorts', 'Price vs Mix SQL', 'Reorder Retention', 'Expansion Model'],
           problem: 'Blended ASP growth after a price revision can hide entry-tier volume drops when order baskets shift simultaneously toward higher-priced categories.',
           built: 'Built a SQL and BI decomposition model splitting Gross-to-Net unit realization gains into pure SKU price effect versus product-mix shift alongside partner repeat-order cohorts.',
@@ -4821,6 +5042,12 @@
         '03': {
           eyebrow: 'System 03 · icconX · Channel & GTM Governance',
           title: 'Multi-Tier Primary-to-Secondary DMS Visibility',
+          repoUrl: 'https://github.com/pankaj-jaswani/b2b-sfa-dms-enterprise-platform',
+          repoLabel: 'b2b-sfa-dms-enterprise-platform',
+          views: [
+            { label: '01 · Sell-Through Bento Pulse', src: 'previews/commercial_sellthrough_bento_pulse.jpg', cap: 'Channel Mix Variance Treemap, WoC Policy Cover & Bookmark Popover' },
+            { label: '02 · Android & iOS Field-SFA', src: 'previews/android_ios_field_sfa_order_execution.jpg', cap: 'Offline-First Beat Execution & Secondary Order Slab Calculation' }
+          ],
           nodes: ['Factory Dispatch', 'Master Distributor', 'Regional Dist. DMS', 'WoC & Rebate ROI', 'Regional Action'],
           problem: 'Primary factory billing alone obscures downstream inventory accumulation across master distributors, regional distributors, and retail counters during seasonal promotions.',
           built: 'Mapped end-to-end GTM data flows across DMS billing, secondary sell-through velocity, and channel inventory Weeks-of-Cover (WoC) hierarchies.',
@@ -4830,6 +5057,12 @@
         '04': {
           eyebrow: 'System 04 · Vivo Mobile · $95M+ USD (INR 800 Cr+) Portfolio',
           title: 'Three-Layer Data Quality & Verification Framework',
+          repoUrl: 'https://github.com/pankaj-jaswani/enterprise-powerbi-gtn-commercial-suite',
+          repoLabel: 'enterprise-powerbi-gtn-commercial-suite',
+          views: [
+            { label: '01 · Analytical GTN P&L Spine', src: 'previews/analytical_gtn_pnl_matrix.jpg', cap: 'Statutory GTN Result Levels & 22-Partner Synchronized Variance Spines' },
+            { label: '02 · Maker-Checker & 2FA Gate', src: 'previews/enterprise_governance_settlement_portal.jpg', cap: 'Enterprise RBAC Approval Queue & Step-Up TOTP Verification' }
+          ],
           nodes: ['10+ Partner Feeds', 'L1 Power Query', 'L2 SQL Exceptions', 'L3 BI Audit Cards', 'WBR / MBR / QBR'],
           problem: 'Disparate distributor feeds and territory mapping changes created reconciliation debates during high-stakes weekly and monthly leadership reviews.',
           built: 'Implemented a three-stage verification pipeline combining Power Query schema gates, SQL exception queries, and visible Power BI audit cards.',
@@ -4839,6 +5072,11 @@
         '05': {
           eyebrow: 'System 05 · Vivo Mobile · Margin & Rebate Protection',
           title: 'Automated Trade-Rebate & Pricing Audit Engine',
+          repoUrl: 'https://github.com/pankaj-jaswani/sql-b2b-rebate-leakage-audit',
+          repoLabel: 'sql-b2b-rebate-leakage-audit',
+          views: [
+            { label: '01 · Pre-Release SQL Audit Gate', src: 'previews/rebate_prerelease_exception_workbench.jpg', cap: '$1.24M Monthly Pool Scanned · Duplicate & Over-Slab Claims Held' }
+          ],
           nodes: ['Transaction Logs', 'Rebate & Price Join', 'SQL Rule Engine', 'Audit Escalation', 'Finance Sign-Off'],
           problem: 'Manual sample auditing across thousands of monthly channel transactions and tiered rebate programs missed duplicate claims and pricing deviations.',
           built: 'Engineered automated SQL rule joins cross-checking every transaction against master price bands, promotional windows, and historical claim IDs.',
@@ -4848,6 +5086,12 @@
         '06': {
           eyebrow: 'System 06 · Vivo Mobile · BI & ETL Orchestration',
           title: 'RepoX End-to-End Automated Data Pipeline',
+          repoUrl: 'https://github.com/pankaj-jaswani/automated-powerquery-commercial-etl',
+          repoLabel: 'automated-powerquery-commercial-etl',
+          views: [
+            { label: '01 · Power Query Scorecard', src: 'previews/excel365_powerquery_executive_scorecard.jpg', cap: 'Zero-Macro Parameterized M-Engine & Automated Executive KPI Pack' },
+            { label: '02 · Cloud Operations Tracker', src: 'previews/cloud_sheets_commercial_ops_tracker.jpg', cap: 'Scheduled Multi-Feed Reconciliation & Exception Logging' }
+          ],
           nodes: ['CRM Ingestion', 'Power Query ETL', 'Relational SQL Store', 'Power BI Semantic', 'Automated Alerts'],
           problem: 'Commercial analysts spent 3 to 4 hours every morning manually extracting CRM exports and reconciling data feeds for 100+ stakeholders.',
           built: 'Engineered RepoX, chaining automated source ingestion, Power Query ETL transformation, relational SQL persistence, and scheduled Power BI + Power Automate distribution.',
@@ -4876,6 +5120,26 @@
       }
 
       var caseModal = document.getElementById('caseModal');
+      var modalPreviewBox = document.getElementById('modalPreviewBox');
+      var modalViewTabs = document.getElementById('modalViewTabs');
+      var modalPreviewImg = document.getElementById('modalPreviewImg');
+      var modalPreviewCap = document.getElementById('modalPreviewCap');
+      var modalRepoBtn = document.getElementById('modalRepoBtn');
+      var modalRepoLabel = document.getElementById('modalRepoLabel');
+
+      function selectModalView(views, idx) {
+        var v = views[idx];
+        if (!v) return;
+        modalPreviewImg.src = v.src;
+        modalPreviewImg.alt = v.label;
+        modalPreviewCap.textContent = v.cap || 'Verified Production Interface';
+        Array.prototype.forEach.call(modalViewTabs.querySelectorAll('.modal-view-tab'), function (t, i) {
+          var on = i === idx;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+
       function openCaseModal(id) {
         var c = CASES[id];
         if (!c) return;
@@ -4886,6 +5150,29 @@
         document.getElementById('modalBuilt').textContent = c.built;
         document.getElementById('modalDecisions').textContent = c.decisions;
         document.getElementById('modalOutcome').textContent = c.outcome;
+
+        if (modalRepoBtn && c.repoUrl) {
+          modalRepoBtn.href = c.repoUrl;
+          modalRepoLabel.textContent = c.repoLabel || 'GitHub Repo';
+        }
+
+        if (modalPreviewBox && c.views && c.views.length) {
+          modalViewTabs.innerHTML = '';
+          c.views.forEach(function (v, idx) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'modal-view-tab mono' + (idx === 0 ? ' active' : '');
+            b.setAttribute('role', 'tab');
+            b.textContent = v.label;
+            b.addEventListener('click', function () { selectModalView(c.views, idx); });
+            modalViewTabs.appendChild(b);
+          });
+          selectModalView(c.views, 0);
+          modalPreviewBox.style.display = 'block';
+        } else if (modalPreviewBox) {
+          modalPreviewBox.style.display = 'none';
+        }
+
         caseModal.classList.add('open');
       }
 
@@ -4893,7 +5180,7 @@
         caseModal.classList.remove('open');
       }
 
-      document.querySelectorAll('.inspect-btn').forEach(function (btn) {
+      document.querySelectorAll('.inspect-btn, .inspect-btn-thumb').forEach(function (btn) {
         btn.addEventListener('click', function () {
           openCaseModal(btn.getAttribute('data-case'));
         });
@@ -4926,6 +5213,10 @@
         { label: 'Switch Theme (Dark / Light)', tag: 'Appearance', run: toggleTheme },
         { label: 'Copy Email Address (pankaj.vasudha1@gmail.com)', tag: 'Action', run: copyEmail },
         { label: 'Save Executive Contact Card (.vcf)', tag: 'Download', run: downloadVcf },
+        { label: 'Open Repo: Power BI Commercial GTN Suite (DAX + Themes)', tag: 'GitHub', run: function () { window.open('https://github.com/pankaj-jaswani/enterprise-powerbi-gtn-commercial-suite', '_blank'); } },
+        { label: 'Open Repo: Governed AI Ops Anomaly Engine (SQL + Python)', tag: 'GitHub', run: function () { window.open('https://github.com/pankaj-jaswani/ai-ops-commercial-anomaly-engine', '_blank'); } },
+        { label: 'Open Repo: Pre-Release Trade-Rebate SQL Audit Gate', tag: 'GitHub', run: function () { window.open('https://github.com/pankaj-jaswani/sql-b2b-rebate-leakage-audit', '_blank'); } },
+        { label: 'Open Repo: Multi-Tier B2B DMS & Field-SFA Platform', tag: 'GitHub', run: function () { window.open('https://github.com/pankaj-jaswani/b2b-sfa-dms-enterprise-platform', '_blank'); } },
         { label: 'Open LinkedIn Profile', tag: 'External', run: function () { window.open('https://www.linkedin.com/in/pankaj-jaswani/', '_blank'); } },
         { label: 'Open GitHub Profile', tag: 'External', run: function () { window.open('https://github.com/pankaj-jaswani', '_blank'); } }
       ];
